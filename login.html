@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WAIS — Login &amp; Registration</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-bg-backdrop" aria-hidden="true">
+    <img
+      src="assets/logo/c6e49720-dfa8-40f7-b671-a284395afc5f_d46242a6.jfif"
+      alt=""
+      class="auth-bg-logo"
+    />
+  </div>
+
+  <div class="auth-wrap">
+    <div class="auth-top">
+      <a class="btn" href="index.html">&larr; Main Page</a>
+      <div class="hero-actions">
+        <a class="btn green" href="shop.html" id="goShopBtn" hidden>Enter Shop</a>
+        <a class="btn" href="account.html" id="goAccountBtn" hidden>My Account</a>
+        <a class="btn" href="admin.html" id="goAdminBtn" hidden>Admin Editor</a>
+      </div>
+    </div>
+
+    <div class="auth-brand-top">
+      <img
+        src="assets/logo/c6e49720-dfa8-40f7-b671-a284395afc5f_d46242a6.jfif"
+        alt="WAIS Computer and Gadgets Logo"
+        class="auth-top-logo"
+      />
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-brand-center">
+        <h1 class="auth-wais-mark">WAIS</h1>
+        <p class="auth-wais-sub">Computer &amp; Gadgets · Member Access</p>
+      </div>
+      <p id="sessionBox" class="status-box" hidden></p>
+
+      <div class="tabs">
+        <button class="btn green" type="button" id="showLoginTab">Login</button>
+        <button class="btn" type="button" id="showRegisterTab">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form">
+        <label>Username or Email
+          <input type="text" id="loginEmail" placeholder="Username or email" required />
+        </label>
+        <label>Password
+          <span class="pass-wrap">
+            <input type="password" id="loginPass" placeholder="Password" required />
+            <button type="button" class="pass-toggle" data-target="loginPass">Show</button>
+          </span>
+        </label>
+        <button class="btn green" type="submit">Login</button>
+      </form>
+
+      <!-- Registration Form (Customer accounts only) -->
+      <form id="registerForm" class="auth-form" hidden>
+        <label>Full Name
+          <input type="text" id="regName" placeholder="Juan Dela Cruz" required />
+        </label>
+        <label>Username or Email
+          <input type="text" id="regEmail" placeholder="Username or email" required />
+        </label>
+        <label>Password
+          <span class="pass-wrap">
+            <input type="password" id="regPass" placeholder="Create password" required minlength="4" />
+            <button type="button" class="pass-toggle" data-target="regPass">Show</button>
+          </span>
+        </label>
+        <button class="btn green" type="submit">Create Account</button>
+      </form>
+
+      <div id="socialAuthWrap" class="social-auth-wrap">
+        <div class="auth-divider"><span>or login with</span></div>
+        <div class="social-auth">
+          <button class="btn social-btn google" type="button" id="googleLoginBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/>
+              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.3 14.2c-.2-.7-.4-1.4-.4-2.2s.2-1.5.4-2.2V6.7H1.3C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l4-3.1z"/>
+              <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.7l4 3.1c.9-2.9 3.6-5 6.7-5z"/>
+            </svg>
+            Continue with Google
+          </button>
+          <button class="btn social-btn facebook" type="button" id="facebookLoginBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path fill="currentColor" d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07c0 6.02 4.39 11.01 10.13 11.93v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.54-4.69 1.31 0 2.69.24 2.69.24v2.97h-1.52c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.08 24 18.09 24 12.07z"/>
+            </svg>
+            Continue with Facebook
+          </button>
+        </div>
+      </div>
+
+      <p id="authMessage" class="auth-msg" role="status"></p>
+
+      <div class="auth-footer">
+        <button class="btn" type="button" id="logoutBtn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>
